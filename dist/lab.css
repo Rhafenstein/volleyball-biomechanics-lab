@@ -124,3 +124,13 @@ header nav a:after{top:calc(100% - 6px)}
  .home .study{gap:44px}
 }
 @media screen and (max-width:760px){.home .study{gap:26px}}
+
+/* End of page actions */
+body footer a[href]{
+ display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+ padding:12px 20px;border:1px solid #878985;border-radius:30px;
+ font:700 14px/1.35 Inter,Arial,sans-serif;color:#fff;white-space:nowrap;text-decoration:none
+}
+body footer a[href]:hover,body footer a[href]:focus-visible{background:white;color:#101110}
+body footer a[href="#"]::after{content:"↑";margin-left:9px;font-size:17px}
+.home footer{height:auto;flex-wrap:wrap;padding-block:32px}

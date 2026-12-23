@@ -93,7 +93,6 @@ html{scroll-padding-top:72px}.guide .chapter{padding-top:20px}.chapter:after{fon
 .guide .page-nav a{position:relative;border:0;line-height:1.5;min-height:44px;display:grid;place-items:center}
 .guide .page-nav a[aria-current]{background:transparent;color:#111;font-weight:700}
 .guide .page-nav a:not([aria-current]):hover{background:#e6eadf}
-.tab-marker{position:absolute;top:0;left:0;background:var(--acid);border-radius:50px;transition:transform .35s cubic-bezier(.2,.85,.25,1),width .3s;z-index:-1}
 .guide main .panel,.guide #what-we-learned.panel,.guide #reconstruction.panel{margin:34px 0 0!important;padding:0}
 .guide .panel h2.chapter-title{display:flex;align-items:center;gap:16px;font-size:clamp(34px,4vw,62px);margin:0 0 30px;outline:none}
 .guide .panel .head h2.chapter-title{margin:0}
@@ -415,7 +414,6 @@ html:has(body.guide){scroll-padding-top:0}
  .guide #reconstruction .head{align-items:center;margin-bottom:var(--group)}
  .guide .panel .head h2.chapter-title{margin-bottom:0}
  .guide .page-nav a{transition:color .12s ease-out}
- .guide .tab-marker{transition:transform .22s cubic-bezier(.2,.8,.3,1),width .22s}
  .guide .page-nav a[aria-current]{animation:mark .3s ease}
  @keyframes mark{from{transform:translateY(3px)}to{transform:translateY(0)}}
  .guide .page-nav a:focus-visible{outline-offset:-3px}
@@ -535,7 +533,6 @@ html:has(body.guide){scroll-padding-top:0}
 .guide .page-nav a[aria-current]{background:var(--acid);color:#101110}
 .guide .page-nav a:not([aria-current]){background:var(--rail);color:#fff}
 .guide .page-nav a{transition:none}
-.guide .tab-marker{height:2px!important;top:auto;bottom:2px}
 .guide .reading-progress{height:1px}
 @media(max-width:760px){
  .guide .panel .phase-list a{font-size:clamp(11px,3vw,13px)}
@@ -559,4 +556,86 @@ html:has(body.guide){scroll-padding-top:0}
  .guide .viewer .clip:not(:fullscreen){--replay-height:max(152px,calc(100svh - 120px))}
  .guide .viewer .clip:not(:fullscreen) video{max-height:var(--replay-height);max-width:calc(var(--replay-height) * var(--ratio,1))}
  .guide .viewer .clip:not(:fullscreen) .transport{max-width:min(100%,max(260px,calc(var(--replay-height) * var(--ratio,1))));padding:4px 0}
+}
+
+/* Movement chapter controls */
+.guide #movement-requirements .phase-steps {
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ gap:18px;margin:36px 0 0;padding:32px 0 0;border-top:1px solid #b4b6b2
+}
+.guide #movement-requirements .phase-steps a {
+ box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+ gap:16px;padding:10px 16px;min-height:58px;min-width:142px;border:1px solid #91938d;
+ border-radius:14px;background:#f6f6f3;color:#161715;text-decoration:none;
+ transition:background .16s,transform .16s
+}
+.guide .phase-steps .phase-back {grid-column:1;grid-row:1;justify-self:start;text-align:right}
+.guide #movement-requirements .phase-steps .phase-next {
+ grid-column:3;grid-row:1;justify-self:end;flex-direction:row-reverse;
+ background:#161715;color:white;border-color:#161715;text-align:left
+}
+.guide .phase-next svg {color:var(--acid)}
+.guide .phase-steps a small,.guide .phase-steps a strong {display:block;color:inherit;line-height:1.2}
+.guide .phase-steps a small {font-size:11px;font-weight:500;opacity:.8;margin:0 0 3px}
+.guide .phase-steps a strong {font-size:15px;font-weight:700}
+.guide .phase-tools {grid-area:1/2;display:flex;justify-content:center;gap:12px}
+.guide .phase-tools button {
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:44px;background:transparent;border:0;border-radius:24px;
+ padding:0 12px;color:#262724;font:600 13px/1.25 Inter,Arial,sans-serif;
+ cursor:pointer;transition:background .16s
+}
+.guide .phase-tools button[aria-expanded=true]{background:#fff;color:#111}
+.guide .phase-info {background:#f6f6f3;color:#171815;border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:26px;line-height:1.6;overflow-wrap:anywhere}
+.guide #movement-requirements .phase-info h3{font-size:19px;line-height:1.3;margin:0 0 12px;letter-spacing:-.03em}
+.guide #movement-requirements .phase-info :is(.note,.phase-source){display:block;margin:8px 0;padding:0;background:transparent;font-size:14px;color:#363833}
+.guide .phase-info a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.guide .phase-info ol,.guide .phase-info ul{padding-left:22px}
+@media(hover:hover){
+ .guide .phase-tools button:hover{background:#ffffffa8}
+ .guide #movement-requirements .phase-steps a:hover{transform:translateY(-2px);border-color:#161715}
+}
+@media(max-width:900px){
+ .guide #movement-requirements .phase-steps{grid-template-columns:1fr 1fr;gap:22px 14px}
+ .guide #movement-requirements .phase-steps a{min-width:0;width:100%;padding:10px 14px;gap:6px}
+ .guide #movement-requirements .phase-steps .phase-next{grid-column:2}
+ .guide .phase-tools{grid-area:2/1/3/3;gap:6px}
+ .guide .phase-tools button{padding:0 8px;gap:5px;font-size:12px}
+}
+@media(max-width:480px){
+ .guide .phase-tools button{flex:1;flex-direction:column;gap:8px;min-height:58px;border-radius:12px;padding:6px 2px}
+}
+@media(prefers-reduced-motion:reduce){.guide #movement-requirements .phase-steps a:hover{transform:none}}
+
+/* Reading rhythm across athlete chapters */
+@media screen {
+ body.guide{
+  --group:clamp(34px,3.3vw,48px);
+  --section:clamp(48px,5vw,72px);
+  --break:clamp(80px,7.5vw,116px);
+  --gap:clamp(24px,2.4vw,34px)
+ }
+ .guide main>h1{margin-bottom:26px}
+ .guide .intro,.guide .panel p,.guide .panel li{line-height:1.72}
+ .guide #technique>p,.guide #technique>p:first-of-type,
+ .guide #movement-requirements .phase p,.guide #movement-requirements .exercise p,
+ .guide #what-we-learned .exercise p{font-size:clamp(16px,1.25vw,17px);line-height:1.7}
+ .guide #technique>p,.guide #what-we-learned>p,.guide .panel .additional{max-width:66ch}
+ .guide #technique .tech-figures{row-gap:var(--group);margin-block:var(--group)}
+ .guide #technique figcaption{padding-top:15px;line-height:1.5}
+ .guide #movement-requirements .exercise{padding:clamp(21px,2.4vw,32px)}
+ .guide #movement-requirements .exercise .example{margin:22px 0 12px}
+ .guide #movement-requirements .exercise .why{margin-top:14px}
+ .guide .panel .additional{padding-top:30px}
+ .guide #what-we-learned .exercise-grid{column-gap:var(--gap);row-gap:clamp(40px,4vw,64px)}
+ .guide #what-we-learned .exercise h3{line-height:1.35}
+}
+@media screen and (min-height:501px){
+ .guide #reconstruction .head{margin-bottom:var(--group)}
+ .guide #reconstruction .viewer{gap:clamp(30px,4vw,64px)}
+}
+@media screen and (max-width:760px){
+ .guide .phase{row-gap:16px}
+ .guide #movement-requirements .exercise-grid{row-gap:26px}
+ .guide #what-we-learned .exercise p{margin-top:22px}
 }

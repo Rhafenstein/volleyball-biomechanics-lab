@@ -1,0 +1,36 @@
+body:not(.r2) .trace,body:not(.r2) .traceSwitch{display:none!important}
+.trace{position:absolute;pointer-events:none;z-index:1}
+.traceSwitch{background:transparent;font:600 13px Inter;color:inherit;min-height:44px;padding:0 12px;border:1px solid #989994;border-radius:30px;cursor:pointer}
+.traceSwitch[aria-pressed=true]{background:#161715;color:#c4fa48}
+.traceSwitch[hidden]{display:none!important}
+.r2 #reconstruction .head{flex-wrap:wrap;gap:12px}
+.r2 #reconstruction .head h2{margin-right:auto}
+@media(max-width:600px){.r2 #reconstruction .head h2{flex-basis:100%}.r2 #reconstruction .head{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){
+.r2{--ease:cubic-bezier(.21,.8,.2,1)}
+.r2 .study img,.r2 .study b,.r2 .phase-steps svg,.r2 .phase-list img,.r2 .shots img,.r2 .transport button,.r2 .phase-tools svg,.r2 .phase-list a{transition:transform .32s var(--ease),background-color .2s,color .2s,filter .35s}
+.r2 .transport .options{transition:opacity .15s,transform .24s var(--ease);transform:scale(.86) translateY(9px)}
+.r2 .transport .options:not([inert]){transform:none}
+.r2 .transport .rate>button[aria-expanded=true]{background:#171814;color:var(--acid)}
+.r2 .transport button:active,.r2 .phase-tools button:active,.r2 .phase-list a:active{transform:scale(.96)}
+.r2 .phase-tools [aria-expanded=true] svg{transform:scale(1.14)}
+.r2 .phase-tools button{transition:background .24s}
+.r2 .panel+.panel:before{background:var(--surface);transition:background-color .55s var(--ease)}
+.r2 #technique:not(.entered):before{background:#31332f}
+.r2 #movement-requirements:not(.entered):before{background:#b2b6af}
+.r2 #what-we-learned:not(.entered):before{background:#41443e}
+.r2 .copy .line{animation:none}
+.r2 #movement-requirements{--prior:#101110}
+.r2 #what-we-learned{--prior:#dedfdd}
+.r2 .viewer .clip{animation:none}
+.r2 .chapter-name{will-change:auto}
+.r2 .transport input{transition:filter .2s}
+.r2 .transport input:active{filter:contrast(1.24)}
+@media(hover:hover){
+ .r2 .study:hover img{transform:scale(1.03)}
+ .r2 .study:hover b,.r2 .cta:hover{transform:translate(4px,-2px)}
+ .r2 .phase-back:hover svg{transform:translateX(-4px)}
+ .r2 .phase-next:hover svg{transform:translateX(4px)}
+ .r2 .shots button:hover img,.r2 .phase-list a:hover img{transform:scale(1.045)}
+}
+}

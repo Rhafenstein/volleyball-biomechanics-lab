@@ -29,7 +29,7 @@ for a,n,i in entries:
         check([e.get("id") for e in h.xpath("//main/*[@id]")]==["overview","reconstruction","technique","phases","what-we-learned"],a+" section order")
         check(1<=len(h.xpath('//article[@class="lesson"]'))<=4,a+" findings")
         check(str(n)+" ATTACKS" in h.xpath('//*[@id="overview"]')[0].text_content().upper(),a+" action count")
-        check(len(videos)==min(5,int(n)) if a=="A002" else bool(videos),a+" selected replays")
+        check(len(videos)==min(5,int(n)) if a in {"A001","A002"} else bool(videos),a+" selected replays")
         check(h.xpath('//*[@id="clean"]') and h.xpath('//*[@id="marks"]'),a+" switches")
         for v in videos:
             clean=page.parent/v.get("data-clean")
@@ -76,3 +76,10 @@ for p in files:
             check(root in f.parents and f.is_file(),(p,ref))
             if frag: check(frag in html.parse(str(f)).xpath("//@id"),(p,ref))
 print("PASS",len(files),"files",sum(f.stat().st_size for f in files),"bytes")
+for who in ("A001","A002"):
+    study = html.parse(str(root/"athletes"/who/"index.html"))
+    check(len(study.xpath('//div[@class="phaseTiles"]/a/img')) == 7,who+" phase strip")
+    check(study.xpath('//p[@class="shotScope"]') and ".shotScope" in (root/"athlete.css").read_text(),who+" replay note")
+    for idx in range(1,8):
+        check(study.xpath(f'//*[@id="step{idx}"]/span[text()]'),(who,idx,"caption"))
+print('PASS shared athlete layout and phase captions')

@@ -46,7 +46,7 @@ const change=document.querySelector('#clean'),marks=document.querySelector('#mar
 let on=true;
 for(const v of videos)v.dataset.marked=v.getAttribute('src');
 change.onclick=()=>{
- on=!on;change.textContent=on?'Hide joint dots':'Show joint dots';change.setAttribute('aria-pressed',!on);
+ on=!on;change.textContent=(on?'Hide ':'Show ')+(document.body.dataset.id==='A001'?'drawing':'joint dots');change.setAttribute('aria-pressed',!on);
  videos.forEach(v=>{
   const time=v.readyState?v.currentTime:+(v.dataset.position||0),run=!v.paused,speed=v.defaultPlaybackRate;
   v.dataset.position=time;

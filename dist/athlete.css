@@ -44,3 +44,11 @@ body.study2 #phases img{object-fit:contain;aspect-ratio:auto!important}
 body.study2 #technique #F01 .sequence figcaption small{color:#3b3e37!important;opacity:1!important;font:12px/1.35 Inter,Arial,sans-serif!important;letter-spacing:0!important}
 body.study2 #F01 .eRow{scroll-margin-top:70px}
 body.study2 #F01 .photoFrame:focus-visible{outline:3px solid #2162c4;outline-offset:2px}
+
+body.study2 main #reconstruction.panel > p.shotScope { color: #444840 !important; }
+body[data-id="A001"] #technique .evidence{margin:34px 0 72px;border-block:1px solid #555;padding:20px 0}
+body[data-id="A001"] #technique .evidence summary{cursor:pointer;color:#fafaf8}
+body[data-id="A001"] #technique .evidence p{margin-top:18px}
+body[data-id="A001"] #technique .evidence a{color:var(--acid);text-decoration:underline}
+body[data-id="A001"] #technique a.gbtn{display:inline-block;background:var(--acid);color:#141414;padding:14px 20px;border-radius:28px}
+body[data-id="A001"] .phaseTiles a,body[data-id="A001"] .phaseTiles b{scroll-margin-top:100px}

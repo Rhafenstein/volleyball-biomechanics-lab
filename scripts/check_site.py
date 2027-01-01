@@ -19,16 +19,40 @@ for a,n,i in entries:
     h = html.parse(str(page))
     videos = h.xpath("//video")
     paths = {page.parent/v.get("src") for v in videos}
-    check(paths==set((page.parent/"assets/videos").glob("*.mp4")) and len(paths)==int(n)==len(videos) and paths, a+" videos")
+    check(paths==set((page.parent/"assets/videos").glob("*.mp4")) and len(paths)==len(videos) and paths, a+" videos")
     check((root/i).is_file(), i)
     for v in videos:
         check(v.get("aria-label") and v.get("poster") and v.get("controls") is not None, a+" replay")
+    library = h
+    if h.xpath('//*[@id="phases"]'):
+        library=html.parse(str(root/"movement/attack/index.html"))
+        check([e.get("id") for e in h.xpath("//main/*[@id]")]==["overview","reconstruction","technique","phases","what-we-learned"],a+" section order")
+        check(1<=len(h.xpath('//article[@class="lesson"]'))<=4,a+" findings")
+        check(str(n)+" ATTACKS" in h.xpath('//*[@id="overview"]')[0].text_content().upper(),a+" action count")
+        check(len(videos)==min(5,int(n)) if a=="A002" else bool(videos),a+" selected replays")
+        check(h.xpath('//*[@id="clean"]') and h.xpath('//*[@id="marks"]'),a+" switches")
+        for v in videos:
+            clean=page.parent/v.get("data-clean")
+            check(clean.is_file() and clean.name==Path(v.get("src")).name,clean)
+            def media(f):
+                return subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,avg_frame_rate,nb_frames,duration","-of","csv=p=0",str(f)])
+            check(media(clean)==media(page.parent/v.get("src")),str(clean)+" timing")
+        for phase in range(1,8):
+            check(h.xpath(f'//a[@id="step{phase}" and @href="../../movement/attack/#phase{phase}"]'),(a,phase,"link"))
+            check(library.xpath(f'//*[@id="phase{phase}"]//a[@href="../../athletes/{a}/#step{phase}"]'),(a,phase,"return"))
+    else:
+        check(len(videos)==int(n),a+" legacy replays")
     for phase in range(1,8):
-        articles=h.xpath(f'//article[@id="phase{phase}"]')
+        articles=library.xpath(f'//article[@id="phase{phase}"]')
         check(len(articles)==1 and len(articles[0].xpath('.//*[@class="why"]'))==4, (a,phase))
     check(not h.xpath('//svg[not(@aria-label) and not(@aria-hidden)]'),a+" diagram")
-    print(a, n, "replays,",len(h.xpath('//svg[@aria-label]')), "labelled diagrams")
+    print(a, n, "attacks,",len(videos),"replays,",len(h.xpath('//svg[@aria-label]')), "labelled diagrams")
+home=html.parse(str(root/'index.html'))
+check(home.xpath('//header//a[@href="movement/attack/"]'),"library navigation")
 for p in files:
+    check(p.suffix.lower() not in {".csv",".zip",".json",".py",".md"},"private artifact "+str(p))
+    if p.suffix in {".js",".html",".css"}:
+        check(not re.search(r"drive[.]google[.]com|libfile_|/workspace/|volleyball-biomechanics-research",p.read_text(),re.I),p)
     if p.suffix == ".js":
         subprocess.run(["node","--check",str(p)],check=True)
     if p.suffix == ".jpg":
@@ -44,7 +68,7 @@ for p in files:
         h=html.parse(str(p))
         ids=h.xpath("//@id")
         check(len(ids)==len(set(ids)) and not h.xpath("//img[not(@alt)]"),p)
-        for ref in h.xpath("//@src|//@poster|//@href|//@data-src"):
+        for ref in h.xpath("//@src|//@poster|//@href|//@data-src|//@data-clean|//@data-plain|//@data-poster"):
             if "://" in ref: continue
             path,_,frag=ref.partition("#")
             f=(p.parent/path if path else p).resolve()

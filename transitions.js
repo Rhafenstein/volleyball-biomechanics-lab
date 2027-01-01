@@ -54,7 +54,7 @@ stage.addEventListener('touchend',e=>{
  btns[i+(dx<0?1:-1)]?.click()
 },{passive:true})
 const v=q('.clip video[src="assets/videos/attack-3.mp4"]')
-if(!v||!location.pathname.includes('/athletes/A001/'))return
+if(!v||v.dataset.clean||!location.pathname.includes('/athletes/A001/'))return
 const clip=v.closest('.clip'),btn=document.createElement('button')
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
 canvas.className='trace';canvas.width=758;canvas.height=798;canvas.setAttribute('aria-hidden','true')

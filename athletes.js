@@ -1,10 +1,11 @@
 // One entry per published study. Each folder contains index.html and its own assets.
 const athletes = [
- {id:'A001',name:'Tomasz Fornal',focus:'Right-handed hitter',attacks:5,image:'motion/30.jpg'}
+ {id:'A001',name:'Tomasz Fornal',focus:'Right-handed hitter',attacks:5,image:'motion/30.jpg'},
+ {id:'A002',name:'Kamil Semeniuk',focus:'Right-handed hitter',attacks:15,image:'motion/A002.jpg'}
 ];
 const list=document.querySelector('#roster'), search=document.querySelector('#filter');
 search.hidden=athletes.length<2;
-const sections={'#technique':'Technique','#movement-requirements':'Movement','#what-we-learned':'Summary'};
+const sections={'#overview':'Overview','#reconstruction':'Replays','#phases':'Phase by phase','#technique':'Technique','#movement-requirements':'Movement','#what-we-learned':'Summary'};
 for(const [i,name] of ['Plant','Launch','Separate','Layback','Advance','Hit','Land'].entries())sections['#phase'+(i+1)]='Movement · '+name;
 function render(){
  list.replaceChildren();

@@ -52,3 +52,50 @@ body[data-id="A001"] #technique .evidence p{margin-top:18px}
 body[data-id="A001"] #technique .evidence a{color:var(--acid);text-decoration:underline}
 body[data-id="A001"] #technique a.gbtn{display:inline-block;background:var(--acid);color:#141414;padding:14px 20px;border-radius:28px}
 body[data-id="A001"] .phaseTiles a,body[data-id="A001"] .phaseTiles b{scroll-margin-top:100px}
+@media screen and (max-width:960px){
+ html:has(.study2){scroll-padding-block:0}
+ body.study2{--tabs:64px;--breath:clamp(24px,6.5vw,36px)}
+ body.study2>nav.page-nav{position:sticky;top:0;bottom:auto;z-index:20;display:flex;align-items:center;justify-content:space-evenly;gap:4px;width:100%;margin:0;padding:9px clamp(8px,3vw,22px);border-block:1px solid #32332f;box-shadow:none;clip-path:none;background:#161716;flex-wrap:nowrap}
+ body.study2>nav.page-nav a{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:clamp(12px,3.4vw,15px);line-height:1.25;padding:9px clamp(6px,2.6vw,18px);border-radius:40px;letter-spacing:-.015em}
+ body.study2 main{padding-top:clamp(36px,10vw,56px)}
+ body.study2 main #overview{font:11px/1.65 monospace;word-spacing:-1px;letter-spacing:0;margin-bottom:18px}
+ body.study2 main>h1{margin:0 0 24px;line-height:1.08}
+ body.study2 main .intro{margin:0;font-size:18px;line-height:1.68;letter-spacing:-.012em}
+ body.study2 main .panel,body.study2 main #overview,body.study2 .phaseTiles a,body.study2 #F01 .eRow,body.study2 main :is(summary,button,input,a){scroll-margin-top:calc(var(--tabs) + 14px)!important}
+ body.study2 main .panel{padding-block:clamp(62px,16vw,92px)!important}
+ body.study2 main #reconstruction.panel{margin-top:38px!important;padding-top:34px!important;border-top:1px solid #d2d3cd}
+ body.study2 .panel .chapter-title{margin:0 0 28px;line-height:1.1}
+ body.study2 #reconstruction .shotScope{font-size:16px;line-height:1.65;margin:0 0 22px}
+ body.study2 #reconstruction .replay-tools{margin:0 0 30px;gap:12px}
+ body.study2 .replay-tools :is(button,summary),body.study2 #technique .gbtn{min-height:44px}
+ body.study2 .replay-tools summary{display:flex;align-items:center;gap:10px}
+ body.study2 #reconstruction .viewer .bar{margin-bottom:18px}
+ body.study2 #reconstruction .viewer .clip .clipnote{font-size:16px;line-height:1.62;margin:18px auto 0}
+ body.study2 #reconstruction .viewer .clip:not(:fullscreen) .transport{padding-block:11px;gap:7px}
+ body.study2 #reconstruction .transport .options button{min-height:46px}
+ body.study2 #technique .lesson{margin-top:40px;padding-top:40px}
+ body.study2 #technique .lesson h3{margin-block:22px 24px;line-height:1.15;letter-spacing:-.04em}
+ body.study2 #technique #F01 .eRow{margin:44px 0 64px}
+ body.study2 #technique #F01 .sequence{padding:11px;gap:12px}
+ body.study2 #technique #F01 figcaption{padding:4px 2px 12px;line-height:1.35;gap:5px}
+ body.study2 #technique #F01 .order{margin-top:28px}
+ body.study2 #technique #F01 .order b{margin-bottom:12px;font-size:18px;line-height:1.35}
+ body.study2 #technique .lesson p{font-size:17px;line-height:1.68;margin-bottom:24px}
+ body.study2 #technique .explain p{margin-bottom:32px}
+ body.study2 #phases .phaseTiles{gap:42px 18px}
+ body.study2 #phases .phaseTiles b{margin:18px 0 10px;line-height:1.28}
+ body.study2 #phases .phaseTiles span{line-height:1.6}
+ body.study2 #what-we-learned p{margin-bottom:var(--breath);line-height:1.7}
+}
+@media screen and (max-width:359px){
+ body.study2>nav.page-nav{padding-inline:5px;gap:1px}
+ body.study2>nav.page-nav a{padding-inline:6px}
+ body.study2 #reconstruction .replay-tools{gap:6px}
+ body.study2 #reconstruction .replay-tools summary{font-size:14px}
+}
+@media screen and (max-width:960px) and (orientation:landscape) and (max-height:520px){
+ body.study2{--tabs:52px}
+ body.study2>nav.page-nav{padding-block:3px}
+ body.study2 #reconstruction .viewer .clip:not(:fullscreen) video{max-height:calc(100svh - 145px)!important}
+ body.study2 #reconstruction .viewer .clip:not(:fullscreen) .transport{padding-block:5px}
+}

@@ -1,4 +1,4 @@
-"""Run with Python 3, Pillow, lxml, Node and ffprobe before deployment."""
+"""Run with Python 3, Pillow, lxml, Node, ffprobe and Playwright Chromium (see check_home.py) before deployment."""
 from pathlib import Path
 from lxml import html
 import subprocess, json, re
@@ -83,3 +83,7 @@ for who in ("A001","A002"):
     for idx in range(1,8):
         check(study.xpath(f'//*[@id="step{idx}"]/span[text()]'),(who,idx,"caption"))
 print('PASS shared athlete layout and phase captions')
+
+# A layout regression must stop the same release check as a missing replay.
+import sys
+subprocess.run([sys.executable, str(Path(__file__).with_name('check_home.py'))], check=True)

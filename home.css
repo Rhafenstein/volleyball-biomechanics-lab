@@ -78,3 +78,19 @@ body.home :is(a,input):focus-visible{outline:3px solid #c4fa48;outline-offset:5p
  body.home #filter{width:220px}
 }
 body.home .hero .photo:focus-visible:before{bottom:30%;right:50%;transform:translateX(50%);white-space:nowrap}
+
+body.home #roster .study img{transition:filter .32s ease}
+body.home #roster .study b{transition:background-color .24s,color .24s,border-color .24s}
+body.home #roster article:is(.lit,:has(:focus-visible)) .study img{filter:none}
+body.home #roster article:is(.lit,:has(:focus-visible)) .study b{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+@media(hover:none){
+ body.home #roster article:not(.lit,:has(:focus-visible)) .study img{filter:grayscale(1)}
+ body.home #roster article:not(.lit,:has(:focus-visible)) .study b{color:var(--acid);background:transparent}
+}
+@media(hover:hover){
+ body.home #roster:has(article:hover) article:not(:hover) .study img{filter:grayscale(1)}
+ body.home #roster:has(article:hover) article:not(:hover) .study b{color:var(--acid);background:transparent;border-color:#93978c}
+}
+@media(prefers-reduced-motion:reduce){
+ body.home #roster .study :is(img,b){transition:none}
+}

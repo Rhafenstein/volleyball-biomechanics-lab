@@ -75,7 +75,7 @@ change.onclick=()=>{
   if(!v.closest('.clip').hidden)v.load();
  });
 };
-for(const v of videos){const el=v.closest('.clip');el.append(el.querySelector('.clipnote'))}
+for(const v of videos){const el=v.closest('.clip');const note=el.querySelector('.clipnote');if(note)el.append(note)}
 
 ;(()=>{
 const d=document.createElement('dialog')

@@ -102,3 +102,8 @@ body[data-id="A001"] .phaseTiles a,body[data-id="A001"] .phaseTiles b{scroll-mar
 
 #pictureDialog .zoomFrame{display:block;position:relative;width:fit-content;margin:auto}
 #pictureDialog .zoomFrame .pointer{width:15%;border-width:3px;box-shadow:0 0 2px 1px #1119}
+
+body .pose{display:block;position:relative;aspect-ratio:7/10;isolation:isolate;overflow:hidden;border-radius:5px}
+body .pose svg,body .pose img,body.lib .phase .pose img,body.study2 .phaseTiles .pose img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+body.lib .phase .pose{width:100%;max-width:320px}
+@media(max-width:760px){body.lib .phase .pose{width:min(84%,285px);margin:0 auto 26px}}

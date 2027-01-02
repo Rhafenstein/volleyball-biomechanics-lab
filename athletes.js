@@ -1,7 +1,8 @@
 // One entry per published study. Each folder contains index.html and its own assets.
 const athletes = [
- {id:'A001',name:'Tomasz Fornal',focus:'Right-handed hitter',attacks:5,image:'motion/30.jpg'},
- {id:'A002',name:'Kamil Semeniuk',focus:'Right-handed hitter',attacks:15,image:'motion/semeniuk.jpg'}
+ {id:'A001',name:'Tomasz Fornal',focus:'Last two steps and take-off',attacks:5,image:'motion/30.jpg'},
+ {id:'A002',name:'Kamil Semeniuk',focus:'Early and late reach',attacks:15,image:'motion/semeniuk.jpg'},
+ {id:'A003',name:'Ran Takahashi',focus:'Timing a back-row attack',attacks:8,image:'motion/A003.jpg'}
 ];
 const list=document.querySelector('#roster'), search=document.querySelector('#filter');
 search.hidden=athletes.length<2;
@@ -10,7 +11,7 @@ for(const [i,name] of ['Plant','Launch','Separate','Layback','Advance','Hit','La
 function render(){
  list.replaceChildren();
  for(const a of athletes){
-  if(!(a.name+' '+a.focus).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+  if(!(a.name+' '+a.focus+' Right-handed hitter').toLowerCase().includes(search.value.trim().toLowerCase()))continue;
   const row=document.createElement('article'), url='athletes/'+a.id+'/';
   row.innerHTML='<a class="study" href="'+url+'"><img loading="lazy" alt="" src="'+a.image+'"><div><small>'+a.focus+' · '+a.attacks+' attacks</small><h3>'+a.name+'</h3></div><b>View study ↗</b></a>';
   try{

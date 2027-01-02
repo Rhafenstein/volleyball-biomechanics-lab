@@ -165,3 +165,21 @@ body footer a[href="#"]::after{content:"↑";margin-left:9px;font-size:17px}
  .home .study{gap:25px}
  .home .study small{font-size:11px}
 }
+
+body header nav a.libraryTab,body.home header nav a.libraryTab{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#c5fa49;color:#101110;border:1px solid #101110;border-radius:100px;min-height:46px;padding:0 20px;font-size:16px;font-weight:700;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+body header nav a.libraryTab:before{content:"";background:linear-gradient(90deg,currentColor 20%,transparent 20% 38%,currentColor 38% 58%,transparent 58% 76%,currentColor 76%);width:14px;height:15px;transform:skew(-9deg)}
+body header nav a.libraryTab:after{display:none}
+body header nav a.libraryTab:hover{background:#dcff91;color:#111}
+body header nav a.libraryTab:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:760px){
+ body header nav a.libraryTab,body.home header nav a.libraryTab{min-height:44px;padding:0 13px;font-size:14px;gap:7px}
+ body.study2 header nav,body.home header nav{gap:12px}
+ body.home header nav a[href="#studies"]{font-size:12px}
+}
+@media(max-width:385px){
+ body.home header .brand i{display:none} body.home header .brand{width:auto;min-width:46px} body.home header{padding-inline:14px!important}
+ body.study2 header,body.home header{padding-inline:12px}
+ body header nav a.libraryTab,body.home header nav a.libraryTab{font-size:13px;padding:0 10px}
+ body header nav a.libraryTab:before{display:none}
+ body.study2 header nav,body.home header nav{gap:8px;font-size:11px}
+}

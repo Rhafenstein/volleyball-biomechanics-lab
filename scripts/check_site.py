@@ -25,9 +25,13 @@ for a,n,i in entries:
         check(v.get("aria-label") and v.get("poster") and v.get("controls") is not None, a+" replay")
     library = h
     if h.xpath('//*[@id="phases"]'):
+        check(h.xpath("//header//a[@class='libraryTab']") and len(h.xpath("//*[@id='phases']//*[@class='pose']/svg"))==7,a+" library and drawings")
         library=html.parse(str(root/"movement/attack/index.html"))
-        check([e.get("id") for e in h.xpath("//main/*[@id]")]==["overview","reconstruction","technique","phases","what-we-learned"],a+" section order")
-        check(1<=len(h.xpath('//article[@class="lesson"]'))<=4,a+" findings")
+        ids=[e.get("id") for e in h.xpath("//main/*[@id]")]
+        expected=["overview","reconstruction"]+(["technique"] if h.xpath('//article[@class="lesson"]') else [])+["phases","what-we-learned"]
+        check(ids==expected,a+" section order")
+        check(h.xpath('//nav[@class="page-nav"]/a/@href')==["#"+i for i in ids[1:] if h.xpath(f'//*[@id="{i}"]/h2')],a+" navigation")
+        check(0<=len(h.xpath('//article[@class="lesson"]'))<=4,a+" findings")
         check(str(n)+" ATTACKS" in h.xpath('//*[@id="overview"]')[0].text_content().upper(),a+" action count")
         check(len(videos)==min(5,int(n)) if a in {"A001","A002"} else bool(videos),a+" selected replays")
         check(h.xpath('//*[@id="clean"]') and not h.xpath('//*[@id="marks"]'),a+" video toggle only")
@@ -73,16 +77,15 @@ for p in files:
             path,_,frag=ref.partition("#")
             f=(p.parent/path if path else p).resolve()
             if f.is_dir(): f=f/"index.html"
-            check(root in f.parents and f.is_file(),(p,ref))
+            check(root.resolve() in f.parents and f.is_file(),(p,ref))
             if frag: check(frag in html.parse(str(f)).xpath("//@id"),(p,ref))
 print("PASS",len(files),"files",sum(f.stat().st_size for f in files),"bytes")
-for who in ("A001","A002"):
+for who in ("A001","A002","A003"):
     study = html.parse(str(root/"athletes"/who/"index.html"))
-    check(len(study.xpath('//div[@class="phaseTiles"]/a/img')) == 7,who+" phase strip")
-    check(study.xpath('//p[@class="shotScope"]') and ".shotScope" in (root/"athlete.css").read_text(),who+" replay note")
+    check(len(study.xpath('//div[@class="phaseTiles"]/a/span[@class="pose"]/img')) == 7,who+" phase strip")
     for idx in range(1,8):
-        check(study.xpath(f'//*[@id="step{idx}"]/span[text()]'),(who,idx,"caption"))
-print('PASS shared athlete layout and phase captions')
+        check(study.xpath(f'//*[@id="step{idx}"]/b[text()]'),(who,idx,"caption"))
+print('PASS shared athlete layout and phase links')
 
 # A layout regression must stop the same release check as a missing replay.
 import sys

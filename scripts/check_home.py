@@ -25,7 +25,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 @contextmanager
 def local_site():
-    root = Path(__file__).resolve().parents[1] / 'dist'
+    root = Path(__file__).resolve().parents[1] / "dist"
     handler = partial(QuietHandler, directory=str(root))
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()

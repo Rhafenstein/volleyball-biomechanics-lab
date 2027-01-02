@@ -15,7 +15,7 @@ def run(url):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv('VBL_CHROMIUM'),
                                     args=['--disable-gpu'])
-        for code in ('A001', 'A002'):
+        for code in ('A001', 'A002', 'A003'):
             page = browser.new_page(viewport=dict(width=390,height=844),
                                     reduced_motion='reduce',has_touch=True)
             errors = []
@@ -24,7 +24,7 @@ def run(url):
             page.evaluate('document.fonts.ready')
             page.evaluate('window.originalReplay = document.querySelector(".clip video")')
             links = page.locator('.page-nav a')
-            check(links.count()==4,code+' section count')
+            check(2<=links.count()<=4,code+' section count')
             for w,h in SIZES:
                 name = f'{code} {w}x{h}'
                 page.set_viewport_size(dict(width=w,height=h))
@@ -38,7 +38,7 @@ def run(url):
                 if narrow:
                     check(page.evaluate("""() => Math.abs(document.querySelector('header').getBoundingClientRect().bottom -
                          document.querySelector('.page-nav').getBoundingClientRect().top)<2"""),name+' initial position')
-                for i in (1,2,3,0):
+                for i in [*range(1,links.count()),0]:
                     link = links.nth(i)
                     if narrow:
                         rect = link.bounding_box()

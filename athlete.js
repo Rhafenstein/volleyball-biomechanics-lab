@@ -61,21 +61,20 @@ function track(){
  if(scrollY>100)try{localStorage.setItem('vbl:'+document.body.dataset.id,links[i].hash)}catch{}
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
-const change=document.querySelector('#clean'),marks=document.querySelector('#marks');
+const change=document.querySelector('#clean');
 let on=true;
 for(const v of videos)v.dataset.marked=v.getAttribute('src');
 change.onclick=()=>{
- on=!on;change.textContent=(on?'Hide ':'Show ')+(document.body.dataset.id==='A001'?'drawing':'joint dots');change.setAttribute('aria-pressed',!on);
+ on=!on;change.textContent=(on?'Hide ':'Show ')+'drawing';change.setAttribute('aria-pressed',!on);
  videos.forEach(v=>{
-  const time=v.readyState?v.currentTime:+(v.dataset.position||0),run=!v.paused,speed=v.defaultPlaybackRate;
+  const time=v.readyState?v.currentTime:+(v.dataset.position||0),run=!v.paused;
   v.dataset.position=time;
-  v.onloadedmetadata=()=>{v.currentTime=time;v.playbackRate=speed;if(run&&!v.closest('.clip').hidden)v.play().catch(()=>{})};
+  v.onloadedmetadata=()=>{v.currentTime=time;v.playbackRate=v.defaultPlaybackRate;if(run&&!v.closest('.clip').hidden)v.play().catch(()=>{})};
   v.src=on?v.dataset.marked:v.dataset.clean;
   v.poster=on?v.dataset.poster:v.dataset.plain;
   if(!v.closest('.clip').hidden)v.load();
  });
 };
-marks.onclick=()=>{marks.textContent=document.body.classList.toggle('noMarks')?'Show picture marks':'Hide picture marks'};
 for(const v of videos){const el=v.closest('.clip');el.append(el.querySelector('.clipnote'))}
 
 ;(()=>{
@@ -86,9 +85,12 @@ document.body.append(d)
 const box=d.querySelector('section'),cap=d.querySelector('span')
 d.querySelector('button').onclick=()=>d.close()
 d.onclick=e=>{if(e.target===d)d.close()}
-d.onclose=()=>{box.querySelector('video')?.pause();box.replaceChildren()}
+d.onclose=()=>{if(d.open)return;box.querySelector('video')?.pause();box.replaceChildren()}
 for(const b of document.querySelectorAll('#F01 .photoFrame'))b.onclick=()=>{
- const img=b.querySelector('img').cloneNode();img.loading='eager';cap.textContent=img.alt;box.replaceChildren(img);d.showModal()
+ const img=b.querySelector('img').cloneNode();img.loading='eager';cap.textContent=img.alt;
+ const frame=document.createElement('span');frame.className='zoomFrame';frame.append(img);
+ for(const mark of b.querySelectorAll('.pointer'))frame.append(mark.cloneNode(true));
+ box.replaceChildren(frame);d.showModal()
 }
 for(const b of document.querySelectorAll('[data-loop]'))b.onclick=()=>{
  const second=b.dataset.loop==='1',v=document.createElement('video'),start=((second?1166:890)-843)/60,end=((second?1212:936)-843)/60

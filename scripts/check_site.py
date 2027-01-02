@@ -30,7 +30,7 @@ for a,n,i in entries:
         check(1<=len(h.xpath('//article[@class="lesson"]'))<=4,a+" findings")
         check(str(n)+" ATTACKS" in h.xpath('//*[@id="overview"]')[0].text_content().upper(),a+" action count")
         check(len(videos)==min(5,int(n)) if a in {"A001","A002"} else bool(videos),a+" selected replays")
-        check(h.xpath('//*[@id="clean"]') and h.xpath('//*[@id="marks"]'),a+" switches")
+        check(h.xpath('//*[@id="clean"]') and not h.xpath('//*[@id="marks"]'),a+" video toggle only")
         for v in videos:
             clean=page.parent/v.get("data-clean")
             check(clean.is_file() and clean.name==Path(v.get("src")).name,clean)

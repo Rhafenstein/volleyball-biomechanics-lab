@@ -94,3 +94,7 @@ body.home #roster article:is(.lit,:has(:focus-visible)) .study b{background:var(
 @media(prefers-reduced-motion:reduce){
  body.home #roster .study :is(img,b){transition:none}
 }
+
+/* Keep fragment focus on the index, with the keyboard cue on its heading. */
+body.home #studies:focus{outline:none}
+body.home #studies:focus-visible > h2{outline:3px solid var(--acid);outline-offset:5px}

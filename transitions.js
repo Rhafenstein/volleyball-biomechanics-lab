@@ -18,7 +18,6 @@ function chapter(el){
  if(!ok())return
  reveal(el.querySelector('.chapter-name,h2'))
  anim(el.querySelector('.hairline'),[{transform:'scaleX(0)',transformOrigin:'left'},{transform:'scaleX(1)',transformOrigin:'left'}],540)
- if(el.id==='studies')anim(q('.study'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],520,90)
 }
 function phase(){
  const el=q('article[id^=phase]:not([hidden])')
@@ -26,7 +25,7 @@ function phase(){
  anim(el.querySelector('.phase img'),[{opacity:.25,transform:'scale(.975)'},{opacity:1,transform:'none'}],310)
  anim(el.querySelector('.phase>div'),[{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],300,45)
 }
-const headings=new IntersectionObserver(es=>es.forEach(e=>{const section=e.target.closest('.panel,#studies');if(e.isIntersecting)chapter(section);else if(e.boundingClientRect.top>innerHeight*.87)section.classList.remove('entered')}),{rootMargin:'0px 0px -7% 0px'})
+const headings=new IntersectionObserver(es=>es.forEach(e=>{const section=e.target.closest('.panel,#studies');if(e.isIntersecting){if(section?.id==='studies')headings.unobserve(e.target);chapter(section)}else if(e.boundingClientRect.top>innerHeight*.87)section.classList.remove('entered')}),{rootMargin:'0px 0px -7% 0px'})
 each('.chapter-title,#studies h2').forEach(el=>headings.observe(el))
 intro()
 if(!q('.guide'))return

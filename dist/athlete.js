@@ -1,3 +1,22 @@
+// Keep one navigation and one player mounted across orientation and window changes.
+function positionStudyNav() {
+  const nav = document.querySelector('.study2 .page-nav');
+  const header = document.querySelector('.study2 > header');
+  if (!nav || !header) return;
+  const home = document.createComment('Desktop study navigation');
+  nav.before(home);
+  const narrow = matchMedia('(max-width: 960px)');
+  function place() {
+    const focused = nav.contains(document.activeElement) ? document.activeElement : null;
+    if (narrow.matches) header.after(nav);
+    else home.after(nav);
+    if (focused) focused.focus({preventScroll:true});
+  }
+  place();
+  if (narrow.addEventListener) narrow.addEventListener('change', place);
+  else narrow.addListener(place);
+}
+positionStudyNav();
 const all=s=>[...document.querySelectorAll(s)];
 const videos=all('video'), panels=all('.rate'),key=document.querySelector('.markers');
 function closeMenus(except){

@@ -87,3 +87,4 @@ print('PASS shared athlete layout and phase captions')
 # A layout regression must stop the same release check as a missing replay.
 import sys
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_home.py'))], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('check_study_layout.py'))], check=True)
